@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b16">
+  <title>NEON / C-QUIZ</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="quiz-data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+  <main class="shell">
+    <section class="intro">
+      <h1>C Language <span>Quiz</span></h1>
+      <p class="subtitle">5問 × 8セット。正誤を見極め、全問クリアを目指そう。</p>
+    </section>
+
+    <section class="dashboard" aria-label="クイズ進捗">
+      <div class="dash-card set-card"><div class="dash-label">CURRENT SET <span>現在のセット</span></div><div class="set-readout"><strong id="set-number">—</strong><span class="slash">/</span><span class="set-total">08</span><span class="set-tag">ROUND</span></div><div class="set-track" id="set-track" aria-label="セット進捗"></div></div>
+      <div class="dash-card progress-card"><div class="dash-label">TOTAL PROGRESS <span>全体の進捗</span></div><div class="progress-readout"><strong id="answered-count">0</strong><span> / 40</span><span class="progress-caption">QUESTIONS</span></div><div class="progress-track"><span id="progress-fill"></span></div></div>
+      <div class="dash-card score-card"><div class="dash-label"><span id="score-label-en">ROUND SCORE</span><span id="score-label-ja">セット正解数</span></div><div class="score-readout"><strong id="round-score">0</strong><span id="score-denominator"> / 5</span></div><div class="score-caption" id="score-caption">ANSWER ALL QUESTIONS</div></div>
+    </section>
+
+    <section class="quiz-panel" id="quiz-panel" aria-label="クイズ問題">
+      <div class="panel-heading"><div><div class="panel-kicker">// ACTIVE CHALLENGE</div></div><div class="panel-status"><span class="status-pulse"></span><span id="panel-status-text">SYSTEM READY</span></div></div>
+      <div class="question-list" id="question-list"></div>
+      <div class="panel-footer"><button class="next-button" id="next-button" type="button" disabled>新しい問題 <span aria-hidden="true">↗</span></button></div>
+    </section>
+
+    <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+    <div class="error-box" id="error-box" role="alert" hidden></div>
+    <section class="complete-panel" id="complete-panel" hidden aria-live="polite"></section>
+    <footer class="footer"><span>NEON C-QUIZ <span class="footer-sep">/</span> BUILD YOUR INSTINCT</span><span>OFFLINE • PRIVATE • LOCAL</span></footer>
+  </main>
+  <div id="celebration" class="celebration" aria-hidden="true"></div>
+</body>
+</html>
